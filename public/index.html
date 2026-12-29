@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b80f50">
+<title>Munim: bolke hisaab likho</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c4125a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f6cf62' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-state="idle">
+
+<section id="stage" aria-label="Munim se baat">
+  <h1><span lang="hi">मुनीम</span> Munim</h1>
+  <button id="call"><canvas id="bangles" aria-hidden="true"></canvas><span id="callText">Baat karo</span></button>
+  <p id="status" role="status">Dabaiye aur bolke hisaab likhiye</p>
+
+  <ul id="examples" aria-label="Aise boliye">
+    <li>“Ramesh ko paanch hazaar diye”</li>
+    <li>“Suresh ka bill saat hazaar, do hazaar baaki”</li>
+    <li>“Ramesh se kitne lene hain?”</li>
+  </ul>
+  <div id="talk" aria-live="polite"></div>
+
+  <section id="draft" aria-labelledby="draftTitle" hidden>
+    <p id="draftTitle"></p>
+    <p id="draftName"></p>
+    <dl id="draftRows"></dl>
+    <p id="draftDetail"></p>
+    <p id="draftOld"></p>
+    <div class="answer"><button id="save"></button><button id="cancel">Nahi</button></div>
+    <p id="draftWaiting"></p>
+  </section>
+</section>
+
+<main id="book" hidden>
+  <div id="everyone">
+    <p id="owed"></p>
+    <p id="owedLabel">lene hain</p>
+    <p id="today"></p>
+    <p id="empty">Khata abhi khaali hai. Button dabaiye aur pehli entry boliye.</p>
+    <div id="lists">
+      <div id="tabs"><button data-tab="people" aria-pressed="true">Sab log</button><button data-tab="entries" aria-pressed="false">Entries</button></div>
+      <ul id="people"></ul>
+      <div id="entries" hidden></div>
+    </div>
+  </div>
+
+  <div id="person" hidden>
+    <button id="back">← Wapas</button>
+    <h2 id="personName" tabindex="-1"></h2>
+    <p id="personBalance"></p>
+    <div id="history"></div>
+  </div>
+</main>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
